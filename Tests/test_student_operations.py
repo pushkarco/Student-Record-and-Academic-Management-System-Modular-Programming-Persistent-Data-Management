@@ -94,5 +94,45 @@ class StudentTests(unittest.TestCase):
             self.assertIn("STUDENT ACADEMIC REPORT", path.read_text(encoding="utf-8"))
 
 
+    def test_boundary_values_zero_and_hundred(self):
+        student = sample_student()
+        student["marks"] = {"Minimum": 0, "Maximum": 100}
+        student["attendance"] = {"Minimum": 0, "Maximum": 100}
+        add_student(self.students, student)
+        self.assertEqual(calculate_average(student), 50)
+        self.assertEqual(calculate_attendance(student), 50)
+
+    def test_invalid_attendance(self):
+        student = sample_student()
+        student["attendance"]["Python"] = 100.1
+        with self.assertRaises(ValueError):
+            add_student(self.students, student)
+
+    def test_invalid_grade_boundary(self):
+        with self.assertRaises(ValueError):
+            calculate_grade(100.1)
+
+    def test_invalid_json_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "students.json"
+            path.write_text("{invalid json", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_data(path)
+
+    def test_crud_file_integration(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "students.json"
+            add_student(self.students, sample_student())
+            save_data(self.students, path)
+            loaded = load_data(path)
+            update_student(loaded, "101", "department", "Computer")
+            save_data(loaded, path)
+            loaded = load_data(path)
+            self.assertEqual(loaded["101"]["department"], "Computer")
+            self.assertTrue(delete_student(loaded, "101"))
+            save_data(loaded, path)
+            self.assertEqual(load_data(path), {})
+
+
 if __name__ == "__main__":
     unittest.main()
