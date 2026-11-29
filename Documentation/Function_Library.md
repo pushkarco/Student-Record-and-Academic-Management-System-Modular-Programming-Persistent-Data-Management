@@ -16,11 +16,11 @@
 
 ## Python Built-in Functions
 
-The implementation uses these built-in functions:
+The current implementation uses:
 
 - `sum()`: totals marks and attendance values.
 - `len()`: counts marks and attendance values.
-- `sorted()`: orders student records before saving.
-- `enumerate()`: available for numbering items when iterating.
-  
-The assignment also gives `max()`, `min()` and `zip()` as examples. They are not required to be forced into the current operations; the project uses built-ins where they serve the implemented requirements.
+- `sorted()`: orders student records by roll number before saving.
+- `enumerate()`: not currently used after removing the unrequested display-all menu operation.
+
+The assignment lists `max()`, `min()`, `zip()` and `enumerate()` as examples of built-in functions. These examples are not separate required system features, so they have not been added artificially where they do not serve the specified operations.
