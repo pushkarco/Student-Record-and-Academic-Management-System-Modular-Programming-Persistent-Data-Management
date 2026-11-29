@@ -80,9 +80,8 @@ def main():
         print("4. Delete Student")
         print("5. Calculate Average and Grade")
         print("6. Generate Report Card")
-        print("7. Display All Students")
-        print("8. Save Records")
-        print("9. Exit")
+        print("7. Save Records")
+        print("8. Exit")
 
         choice = input("Enter your choice: ").strip()
 
@@ -100,7 +99,9 @@ def main():
 
             elif choice == "3":
                 roll = input("Enter roll number: ")
-                field = input("Field (name/department/email/address): ").strip().lower()
+                field = input(
+                    "Field (name/department/email/address): "
+                ).strip().lower()
                 value = input("Enter new value: ")
                 update_student(students, roll, field, value)
                 save_data(students, DATA_FILE)
@@ -135,25 +136,16 @@ def main():
                     print("Student record not found.")
 
             elif choice == "7":
-                if not students:
-                    print("No student records available.")
-                else:
-                    for number, student in enumerate(
-                        sorted(students.values(), key=lambda item: item["name"]), start=1
-                    ):
-                        print(f"\n{number}. {student['name']} ({student['roll_number']})")
-
-            elif choice == "8":
                 save_data(students, DATA_FILE)
                 print("All records saved.")
 
-            elif choice == "9":
+            elif choice == "8":
                 save_data(students, DATA_FILE)
                 print("Records saved. Exiting application.")
                 break
 
             else:
-                print("Invalid menu choice. Select a number from 1 to 9.")
+                print("Invalid menu choice. Select a number from 1 to 8.")
 
         except ValueError as error:
             print("Invalid input:", error)
