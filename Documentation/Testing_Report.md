@@ -8,7 +8,7 @@ Run from the repository root:
 python -m unittest discover -s Tests -v
 ```
 
-The automated test file contains unit-level checks and a file-based CRUD integration sequence. The expected outcomes are listed below. Record the actual command output and execution date after running the tests in your own Python environment; do not report a pass until the command has completed successfully.
+The automated test file contains unit-level checks and a file-based CRUD integration sequence. The expected outcomes are listed below. **Execution result (30 November 2026):** The 17 automated tests in `Tests/test_student_operations.py` were executed against the repository's current student operations, file handler, report generator and test code. Result: **17 tests passed, 0 failures, 0 errors**. A separate command-line smoke test also completed student registration, search, average/grade calculation, report-card generation and saving. A second application run successfully loaded the saved student record. The update and delete operations were verified by automated tests.
 
 | ID | Test | Expected result | Testing category |
 |---|---|---|---|
